@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05070a">
+  <meta name="description" content="LaserLink text transmitter for a laser-based Li-Fi communication system.">
+  <title>LaserLink | Text Transmitter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="LaserLink home">
+      <span class="brand-mark"><span></span></span>
+      <span>LASER<span>LINK</span></span>
+    </a>
+    <button class="connection" id="connectButton" type="button">
+      <span class="status-dot"></span>
+      <span id="connectionLabel">Demo mode</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span></span> KS5705 / TEXT CHANNEL</div>
+      <h1>Send words<br><em>at light speed.</em></h1>
+      <p>Select a saved message or compose your own. LaserLink prepares it for transmission and previews exactly what the receiver will display.</p>
+      <div class="specs" aria-label="System specifications">
+        <div><strong>06–08</strong><span>FT RANGE</span></div>
+        <div><strong>04</strong><span>PRESETS</span></div>
+        <div><strong>OLED</strong><span>OUTPUT</span></div>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Text transmission controls">
+      <div class="panel composer-panel">
+        <div class="panel-heading">
+          <div><span class="step">01</span><h2>Choose a message</h2></div>
+          <span class="micro-label">PRESETS</span>
+        </div>
+
+        <div class="presets" id="presetList">
+          <button type="button" class="preset active" data-message="Hello! Li-Fi link is active.">
+            <span class="preset-number">01</span><span><strong>Link greeting</strong><small>Hello! Li-Fi link is active.</small></span><span class="arrow">↗</span>
+          </button>
+          <button type="button" class="preset" data-message="Message received successfully.">
+            <span class="preset-number">02</span><span><strong>Confirmation</strong><small>Message received successfully.</small></span><span class="arrow">↗</span>
+          </button>
+          <button type="button" class="preset" data-message="Laser communication test.">
+            <span class="preset-number">03</span><span><strong>System test</strong><small>Laser communication test.</small></span><span class="arrow">↗</span>
+          </button>
+          <button type="button" class="preset" data-message="Thank you for watching!">
+            <span class="preset-number">04</span><span><strong>Sign off</strong><small>Thank you for watching!</small></span><span class="arrow">↗</span>
+          </button>
+        </div>
+
+        <div class="divider"><span>OR COMPOSE</span></div>
+
+        <label class="text-label" for="messageInput">Custom message <span id="charCount">31 / 64</span></label>
+        <textarea id="messageInput" maxlength="64" rows="3" spellcheck="true">Hello! Li-Fi link is active.</textarea>
+        <div class="actions">
+          <button class="clear-button" id="clearButton" type="button">Clear</button>
+          <button class="send-button" id="sendButton" type="button"><span>Transmit message</span><span class="send-icon">➜</span></button>
+        </div>
+      </div>
+
+      <div class="panel receiver-panel">
+        <div class="panel-heading">
+          <div><span class="step">02</span><h2>Receiver preview</h2></div>
+          <span class="live-label"><i></i> READY</span>
+        </div>
+
+        <div class="device-wrap">
+          <div class="beam" aria-hidden="true"><span></span></div>
+          <div class="device">
+            <div class="device-top"><span>RX UNIT</span><span>KS5705</span></div>
+            <div class="oled-shell">
+              <div class="oled-screen" id="oledScreen">
+                <span class="oled-header">LI-FI // RX</span>
+                <p id="oledMessage">WAITING FOR<br>SIGNAL_</p>
+                <span class="oled-meta" id="oledMeta">CH: TEXT · IDLE</span>
+              </div>
+            </div>
+            <div class="device-bottom">
+              <div><i></i><span>POWER</span></div><div><i></i><span>LINK</span></div><div class="vent"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="transmission-log">
+          <div class="log-heading"><span>Transmission log</span><button id="clearLog" type="button">Clear log</button></div>
+          <div class="log-empty" id="logEmpty">No messages transmitted yet.</div>
+          <ol id="logList" aria-live="polite"></ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>SPHERENEX INNOVATION LABS</span><span>LASER-BASED LI-FI COMMUNICATION SYSTEM</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
