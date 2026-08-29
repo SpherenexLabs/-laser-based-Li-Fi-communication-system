@@ -28,7 +28,7 @@
 
   <main>
     <section class="hero">
-      <div class="eyebrow"><span></span> KS5705 / TEXT CHANNEL</div>
+      <div class="eyebrow">TEXT CHANNEL</div>
       <h1>Send words<br><em>at light speed.</em></h1>
       <p>Select a saved message or compose your own. LaserLink prepares it for transmission and previews exactly what the receiver will display.</p>
       <div class="specs" aria-label="System specifications">
@@ -60,14 +60,7 @@
           </button>
         </div>
 
-        <div class="divider"><span>OR COMPOSE</span></div>
-
-        <label class="text-label" for="messageInput">Custom message <span id="charCount">31 / 64</span></label>
-        <textarea id="messageInput" maxlength="64" rows="3" spellcheck="true">Hello! Li-Fi link is active.</textarea>
-        <div class="actions">
-          <button class="clear-button" id="clearButton" type="button">Clear</button>
-          <button class="send-button" id="sendButton" type="button"><span>Transmit message</span><span class="send-icon">➜</span></button>
-        </div>
+       
       </div>
 
       <div class="panel receiver-panel">
@@ -93,6 +86,13 @@
           </div>
         </div>
 
+        <div class="firebase-values" aria-label="Live Firebase values">
+          <div><span>Complete</span><strong id="firebaseComplete">--</strong></div>
+          <div><span>Laser</span><strong id="firebaseLaser">--</strong></div>
+          <div><span>Partial text</span><strong id="firebasePartialText">Waiting for data</strong></div>
+          <div><span>Text</span><strong id="firebaseText">Waiting for data</strong></div>
+        </div>
+
         <div class="transmission-log">
           <div class="log-heading"><span>Transmission log</span><button id="clearLog" type="button">Clear log</button></div>
           <div class="log-empty" id="logEmpty">No messages transmitted yet.</div>
@@ -104,6 +104,6 @@
 
   <footer><span>SPHERENEX INNOVATION LABS</span><span>LASER-BASED LI-FI COMMUNICATION SYSTEM</span></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>

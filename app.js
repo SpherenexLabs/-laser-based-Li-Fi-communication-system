@@ -1,3 +1,17 @@
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js';
+import { getDatabase, onValue, ref } from 'https://www.gstatic.com/firebasejs/12.2.1/firebase-database.js';
+
+const firebaseConfig = {
+  apiKey: 'AIzaSyAr4IYnykpwovqOJWzfBd7abVdAma_Ig3Q',
+  authDomain: 'diet-planner-3bdf3.firebaseapp.com',
+  databaseURL: 'https://diet-planner-3bdf3-default-rtdb.firebaseio.com',
+  projectId: 'diet-planner-3bdf3',
+  storageBucket: 'diet-planner-3bdf3.firebasestorage.app',
+  messagingSenderId: '927878354911',
+  appId: '1:927878354911:web:2e616b171a267b9910566a',
+  measurementId: 'G-MSYWCM58MT'
+};
+
 const input = document.querySelector('#messageInput');
 const charCount = document.querySelector('#charCount');
 const presets = [...document.querySelectorAll('.preset')];
@@ -11,8 +25,14 @@ const device = document.querySelector('.device');
 const logList = document.querySelector('#logList');
 const logEmpty = document.querySelector('#logEmpty');
 const toast = document.querySelector('#toast');
+const firebaseComplete = document.querySelector('#firebaseComplete');
+const firebaseLaser = document.querySelector('#firebaseLaser');
+const firebasePartialText = document.querySelector('#firebasePartialText');
+const firebaseText = document.querySelector('#firebaseText');
 let port;
 let toastTimer;
+let firebaseConnected = false;
+let lastFirebaseText;
 
 function updateCount() {
   charCount.textContent = `${input.value.length} / 64`;
@@ -43,6 +63,58 @@ function addLog(message) {
   logList.prepend(item);
 }
 
+function updateConnectionStatus() {
+  connectButton.classList.toggle('connected', firebaseConnected || Boolean(port));
+  connectionLabel.textContent = port
+    ? 'Device connected'
+    : firebaseConnected ? 'Firebase live' : 'Firebase connecting';
+}
+
+function displayFirebaseData(data = {}) {
+  const complete = data.Complete ?? '--';
+  const laser = data.Laser ?? '--';
+  const partialText = data.PartialText ?? '';
+  const text = data.Text ?? '';
+
+  firebaseComplete.textContent = String(complete);
+  firebaseLaser.textContent = String(laser);
+  firebasePartialText.textContent = partialText || '--';
+  firebaseText.textContent = text || '--';
+
+  if (text) {
+    setOled(String(text), Number(complete) === 1 ? 'COMPLETE' : 'RECEIVING');
+    if (text !== lastFirebaseText) {
+      addLog(String(text));
+      lastFirebaseText = text;
+    }
+  } else if (partialText) {
+    setOled(String(partialText), 'PARTIAL');
+  }
+}
+
+try {
+  const firebaseApp = initializeApp(firebaseConfig);
+  const database = getDatabase(firebaseApp);
+  onValue(ref(database, 'LiFi'), (snapshot) => {
+    firebaseConnected = true;
+    updateConnectionStatus();
+    if (snapshot.exists()) {
+      displayFirebaseData(snapshot.val());
+    } else {
+      showToast('No data found at /LiFi');
+    }
+  }, (error) => {
+    firebaseConnected = false;
+    updateConnectionStatus();
+    console.error('Firebase read failed:', error);
+    showToast('Firebase read failed - check database rules');
+  });
+} catch (error) {
+  console.error('Firebase setup failed:', error);
+  connectionLabel.textContent = 'Firebase error';
+  showToast('Could not connect to Firebase');
+}
+
 presets.forEach((preset) => preset.addEventListener('click', () => {
   input.value = preset.dataset.message;
   updateCount();
@@ -61,15 +133,13 @@ connectButton.addEventListener('click', async () => {
     if (port) {
       await port.close();
       port = undefined;
-      connectButton.classList.remove('connected');
-      connectionLabel.textContent = 'Demo mode';
+      updateConnectionStatus();
       showToast('Device disconnected');
       return;
     }
     port = await navigator.serial.requestPort();
     await port.open({ baudRate: 9600 });
-    connectButton.classList.add('connected');
-    connectionLabel.textContent = 'Device connected';
+    updateConnectionStatus();
     showToast('Serial link connected');
   } catch (error) {
     if (error.name !== 'NotFoundError') showToast('Could not open serial device');
@@ -106,3 +176,4 @@ document.querySelector('#clearLog').addEventListener('click', () => {
 });
 
 updateCount();
+updateConnectionStatus();

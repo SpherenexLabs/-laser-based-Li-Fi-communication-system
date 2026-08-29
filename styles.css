@@ -78,6 +78,10 @@ textarea:focus { border-color:rgba(202,255,62,.65); box-shadow:0 0 0 3px rgba(20
 .device-bottom .vent { margin-left:auto; width:45px; height:7px; opacity:.5; background:repeating-linear-gradient(90deg,#050607 0,#050607 2px,transparent 2px,transparent 5px); }
 .device.receiving { animation:receive .8s ease; }
 .device.receiving .oled-screen { box-shadow:inset 0 0 45px rgba(44,255,220,.12),0 0 28px rgba(44,255,220,.14); }
+.firebase-values { display:grid; grid-template-columns:1fr 1fr; gap:1px; margin-top:18px; border:1px solid var(--line); background:var(--line); }
+.firebase-values div { min-width:0; padding:11px 12px; background:#0b0f11; display:flex; flex-direction:column; gap:5px; }
+.firebase-values span { color:#687170; font:500 8px DM Mono,monospace; letter-spacing:.12em; text-transform:uppercase; }
+.firebase-values strong { color:#dce3e2; font:500 10px/1.4 DM Mono,monospace; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .transmission-log { margin-top:18px; border-top:1px solid var(--line); padding-top:15px; min-height:76px; }
 .log-heading { display:flex; justify-content:space-between; font-size:10px; color:#7c8584; }
 .log-heading button { border:0; background:none; color:#555e5c; font:500 9px DM Mono,monospace; cursor:pointer; }
